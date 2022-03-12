@@ -2,7 +2,13 @@ Rough notes:
 
 # 8 programmable stages
 
-The programmable stages are split into two portions, one addressing the color (`RGB`) channels and the other the alpha (`A`) channel.
+The programmable stages are split into two portions, one addressing the color (`RGB`) channels and the other the alpha (`A`) channel. Each portion is also split into an input definition and an output definition, describing how various values map into the combiner equation:
+
+```
+AB_DEST = A * B
+CD_DEST = C * D
+MUX_SUM = AB_DEST + CD_DEST
+```
 
 ```
 mux_sum.rgb = clamp(vec3(((max(t0.rgb, 0.0) * (1.0 - clamp(vec4(0.0).rgb, 0.0, 1.0))) + (max(vec4(0.0).rgb, 0.0) * max(vec4(0.0).rgb, 0.0)))), -1.0, 1.0);
