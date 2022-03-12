@@ -11,6 +11,8 @@ The constant registers are populated via `NV097_SET_COMBINER_FACTOR0` and `NV097
 
 E.g., to set the value of `C1` for stage 2, you'd set `NV097_SET_COMBINER_FACTOR1 + (4 * 2)`.
 
+The two values used in the final combiner may also be set with `NV097_SET_SPECULAR_FOG_FACTOR` (passing both `C0` and `C1`).
+
 # 8 programmable stages
 
 The programmable stages are split into two portions, one addressing the color (`RGB`) channels and the other the alpha (`A`) channel. Each portion is also split into an input definition and an output definition, describing how various values map into and out of the combiner equation:
