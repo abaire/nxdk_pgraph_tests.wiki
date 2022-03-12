@@ -17,6 +17,23 @@ E.g., to set the value of `C1` for stage 2, you'd set `NV097_SET_COMBINER_FACTOR
 
 # 1 final combiner stage
 
+The final combiner equation is:
+
+```
+EFProd = E * F
+
+out.RGB = D + A * B + (1 - A) * C
+out.A = G.A
+```
+
+In GLSL:
+```
+ef_prod = E * F;
+
+out.rgb = D.rgb + mix(C.rgb, B.rgb, A.rgb);
+out.a = G.a;
+```
+
 Note: Setting all of the parameters to the final stage to 0 will cause the `R0` value of the last active programmable stage to be used.
 
 `NV097_SET_COMBINER_SPECULAR_FOG_CW0`, `NV097_SET_COMBINER_SPECULAR_FOG_CW1`
