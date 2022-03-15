@@ -110,6 +110,8 @@ out.a = G.a;
     SRC_SPEC_R0_SUM,  // Specular + R1
     SRC_EF_PROD,      // Combiner param E * F
 
+Note that these special inputs may only be used as the `A`, `B`, `C`, and `D` inputs. Attempting to set them in `E` or `F` will result in an exception.
+
 Inputs are the same as the programmable stage with the addition of two special inputs:
 ```
 SPEC_R0_SUM,  // V1 + R0
