@@ -1,4 +1,4 @@
-Rough notes:
+Rough notes. See also [xboxdevwiki](https://xboxdevwiki.net/NV2A/Pixel_Combiner)
 
 # Configuring high level behavior - `NV097_SET_COMBINER_CONTROL`
 * Up to 8 stages can be enabled using the `NV097_SET_COMBINER_CONTROL_ITERATION_COUNT` portion.
