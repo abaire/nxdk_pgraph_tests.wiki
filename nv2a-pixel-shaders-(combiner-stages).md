@@ -107,16 +107,13 @@ out.a = G.a;
 `A`, `B`, `C`, and `D` are set with `NV097_SET_COMBINER_SPECULAR_FOG_CW0`.
 `E`, `F`, `G` and flags modifying certain special inputs (see below) are set with `NV097_SET_COMBINER_SPECULAR_FOG_CW1`.
 
-    SRC_SPEC_R0_SUM,  // Specular + R1
-    SRC_EF_PROD,      // Combiner param E * F
-
-Note that these special inputs may only be used as the `A`, `B`, `C`, and `D` inputs. Attempting to set them in `E` or `F` will result in an exception.
-
 Inputs are the same as the programmable stage with the addition of two special inputs:
 ```
-SPEC_R0_SUM,  // V1 + R0
+SPEC_R0_SUM,  // V1 (Specular) + R0
 EF_PROD,      // Final combiner parameter E * F
 ```
+
+**Note** these special inputs may only be used as the `A`, `B`, `C`, and `D` inputs. Attempting to set them in `E` or `F` will result in an exception.
 
 The `UNSIGNED_IDENTITY` and `UNSIGNED_INVERT` input modifiers may also be used in the final combiner stage.
 
