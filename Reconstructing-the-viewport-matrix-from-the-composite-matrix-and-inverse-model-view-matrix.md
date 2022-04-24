@@ -41,10 +41,14 @@ Given a projection matrix `p` and a viewport matrix `v`, the combined matrix `c`
 
 Which can be substantially simplified due to the number of 0's in the matrices:
 
-|       | 1             | 2               | 3                                | 4     |
-| :---: | :-----------: | :-------------: | :------------------------------: | :---: |
-| 1     | `p0 v0` | 0 | 0 | 0 |
-| 2     | 0 | `p5 v5` | 0 | 0 |
-| 3     | `v12` | `v13` | `p10 v10 + v14` | `p10 v10 + v15` |
-| 4     | `p15 v12` | `p15 v13` | `p15 v14` | `p15 v15` |
+|       | 1         | 2         | 3                 | 4     |
+| :---: | :-------: | :-------: | :---------------: | :---: |
+| 1     | `p0 * v0` | 0         | 0                 | 0     |
+| 2     | 0         | `p5 * v5` | 0                 | 0     |
+| 3     | `v12`     | `v13`     | `p10 * v10 + v14` | 1     |
+| 4     | 0         | 0         | `p14 * v10`       | 0     |
+
+
+Substituting from the matrices:
+
 
