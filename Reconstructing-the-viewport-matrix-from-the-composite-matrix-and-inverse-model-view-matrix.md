@@ -57,4 +57,9 @@ Substituting from the matrices:
 | 3     | `(width / 2)`          | `(height / 2)`           | `(zf/(zf-zn)) * (MaxDepthBuffer * (MaxZ - MinZ)) + (MaxDepthBuffer * MinZ)` | 1     |
 | 4     | 0                      | 0                        | `(-zn*zf/(zf-zn)) * (MaxDepthBuffer * (MaxZ - MinZ))`                       | 0     |
 
+The primary values of interest in the xemu case are `MaxZ` and `MinZ`.
 
+`c10 = (zf/(zf-zn)) * (MaxDepthBuffer * (MaxZ - MinZ)) + (MaxDepthBuffer * MinZ)`
+`c14 = (-zn*zf/(zf-zn)) * (MaxDepthBuffer * (MaxZ - MinZ))`
+
+`MaxDepthBuffer` can be reliably calculated using knowledge of the selected z-buffer bit depth and whether floating point is enabled or not.
