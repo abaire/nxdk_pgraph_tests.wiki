@@ -50,5 +50,11 @@ Which can be substantially simplified due to the number of 0's in the matrices:
 
 
 Substituting from the matrices:
+|       | 1                      | 2                        | 3                                                                           | 4     |
+| :---: | :--------------------: | :----------------------: | :-------------------------------------------------------------------------: | :---: |
+| 1     | `xScale * (width / 2)` | 0                        | 0                                                                           | 0     |
+| 2     | 0                      | `yScale * (-height / 2)` | 0                                                                           | 0     |
+| 3     | `(width / 2)`          | `(height / 2)`           | `(zf/(zf-zn)) * (MaxDepthBuffer * (MaxZ - MinZ)) + (MaxDepthBuffer * MinZ)` | 1     |
+| 4     | 0                      | 0                        | `(-zn*zf/(zf-zn)) * (MaxDepthBuffer * (MaxZ - MinZ))`                       | 0     |
 
 
