@@ -4,7 +4,7 @@ You can use the [`nv2a_debugger`](https://github.com/abaire/xemu/tree/nv2a_debug
 1. Rebuild xemu by running build.sh with the `--debug` flag.
 1. Run the game up to the point where some interesting event occurs.
 1. Use the debugger "step frame" button to pause execution.
-1. Enable nv2a tracing via the monitor [see here](https://xemu.app/docs/dev/debug/guest/#tracing). The `nv2a_debugger` branch binds F9 to toggle nv2a tracing on and off.
+1. Enable nv2a tracing via the monitor [as seen here](https://xemu.app/docs/dev/debug/guest/#tracing). The `nv2a_debugger` branch binds F9 to toggle nv2a tracing on and off.
 1. Clear out whatever you're using to capture the log (if you're capturing to a file, you can probably `echo "" > the_file_you_are_piping_to`, if you're just echoing to the console, clear your scrollback buffer)
 1. Use the debugger "step frame" button to step forward a frame.
 1. Close xemu (or step more frames as desired.
