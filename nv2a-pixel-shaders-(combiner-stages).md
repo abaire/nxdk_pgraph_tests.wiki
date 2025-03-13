@@ -91,14 +91,14 @@ After the programmable stages, there is an optional final stage that determines 
 The final combiner inputs are used in the following equations:
 ```
 EFProd = E * F
-SpecularR0Sum = V0 + R0
+SpecularR0Sum = V1 + R0
 
 out.RGB = D + A * B + (1 - A) * C
 out.A = G.A
 
 // Represented in GLSL:
 ef_prod = E * F;
-specular_r0_sum = V0 + R0;
+specular_r0_sum = V1 + R0;
 
 out.rgb = D.rgb + mix(C.rgb, B.rgb, A.rgb);
 out.a = G.a;
