@@ -6,6 +6,10 @@
    `build.sh --debug --enable-renderdoc`
 1. Launch xemu from renderdoc and use [`F10` to capture guest frames](https://github.com/xemu-project/xemu/blob/7bfb7c85378f64f93556c365ea0cc18cb2181dc8/ui/xui/menubar.cc#L75). `F12` will capture host frames.
 
+## Viewing nv2a trace messages along with a frame capture
+
+Use the [nv2a_trace_and_renderdoc_frame_with_f11](https://github.com/abaire/xemu/tree/debug/nv2a_trace_and_renderdoc_frame_with_f11) patch and the f11 key to cause nv2a trace messages to be written for the duration of the RenderDoc frame capture when pressing the `F11` key.
+
 # macOS
 When running a xemu development build on macOS you will need to launch the `qemu-system-i386` binary directly and set the `DYLD_FALLBACK_LIBRARY_PATH` environment variable to the `Contents/Libraries/arm64` subdirectory within the `xemu.app` bundle.
 
@@ -14,3 +18,18 @@ This may be done via the "Launch Application" pane within RenderDoc.
 1. Set `Executable Path` to the `qemu-system-i386` path. E.g., `/development/xbox/xemu/build/qemu-system-i386`
 1. Set `Environment Variables` to specify `DYLD_FALLBACK_LIBRARY_PATH`. E.g., `DYLD_FALLBACK_LIBRARY_PATH` `Set` `/development/xbox/xemu/dist/xemu.app/Contents/Libraries/arm64`
 1. Set `Command-line Arguments` to pass xemu arguments as required. E.g., `-s -dvd_path /tests/spotlight_test.iso`
+
+# Debugging the shader with [nv2a_vsh_debug](https://github.com/abaire/nv2a_vsh_debug)
+
+You can use the [xemu_shader_to_nv2a](https://github.com/abaire/renderdoc_util/blob/main/util/xemu_shader_to_nv2a.py) script from abaire/renderdoc_util to extract the original nv2a shader from a glsl file saved from RenderDoc. 
+
+1. Capture a frame as normal (see above), go to the "Pipeline State" view for the draw of interest, click on the "VS" (vertex shader) stage and save the shader to a file, then process it with xemu_shader_to_nv2a and save the output to a file.
+
+    `./xemu_shader_to_nv2a.py ~/xbox_game_shader.glsl > ~/xbox_game_shader.vsh`
+2. Within the "VS" viewer, under the "Uniforms and UBOs" pane, click the arrow under the "Go" column for the "Uniforms" header. In the resultant pane, click the save button and save the uniforms as a CSV file.
+
+    *__Note__* you may need to click the "Show Empty Items" button at the top of the "Pipeline State" pane to get the "Uniforms" to show up.
+3. Go to the "Mesh Viewer" for the draw and save the values as a CSV file.
+4. Run `nv2adbg` and pass the mesh and constants
+
+    `nv2adbg xbox_game_shader.vsh --renderdoc-mesh xbox_game_mesh.csv --renderdoc-constants xbox_game_uniforms.csv`
