@@ -30,6 +30,8 @@ You can use the [xemu_shader_to_nv2a](https://github.com/abaire/renderdoc_util/b
 
     *__Note__* you may need to click the "Show Empty Items" button at the top of the "Pipeline State" pane to get the "Uniforms" to show up.
 3. Go to the "Mesh Viewer" for the draw and save the values as a CSV file.
+
+    *__Note__* It is important that you click within the `VS Input` window before saving. It is not always clear which values will be exported. You can validate that the correct values were emitted by looking at the first line of the CSV file. It should have things like `v0.x` and not things like `gl_Position.x`.
 4. Run `nv2adbg` and pass the mesh and constants
 
     `nv2adbg xbox_game_shader.vsh --renderdoc-mesh xbox_game_mesh.csv --renderdoc-constants xbox_game_uniforms.csv`
