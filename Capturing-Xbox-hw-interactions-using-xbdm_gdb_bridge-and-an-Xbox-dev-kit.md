@@ -7,7 +7,12 @@ The [xbdm_gdb_bridge](https://github.com/abaire/xbdm_gdb_bridge) tool provides a
     `xbdm_gdb_bridge <my_xbox_ip_address> -s`
 1. Attach the debugger using the `/attach` command
 1. Initialize the debug tool injector by running the `@bootstrap` command
-1. Initialize the tracer by running the `$init` command.
+
+Then either:
+1. Use the `trace` command to initialize and capture one or more frames. See `help trace` for configuration.
+
+or
+1. Initialize the tracer by running the `$init` command. See `help $init` for configuration.
 1. Use the `$stepflip` command to step forward frames to just before the state to be captured.
-1. Use the `$trace` command to capture one or more frames.
+1. Use the `$trace` command to capture one or more frames. See `help $trace` for info on selecting save path and frame count.
 
