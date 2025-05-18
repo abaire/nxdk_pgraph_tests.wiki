@@ -4,11 +4,11 @@
 1. [Enable `DEBUG_NV2A_GL`](https://github.com/mborgerson/xemu/blob/master/hw/xbox/nv2a/debug.h#L40)
 1. Instrument xemu w/ RenderDoc in-app API commands to capture frames by building with `--enable-renderdoc`:
    `build.sh --debug --enable-renderdoc`
-1. Launch xemu from renderdoc and use [`F10` to capture guest frames](https://github.com/xemu-project/xemu/blob/7bfb7c85378f64f93556c365ea0cc18cb2181dc8/ui/xui/menubar.cc#L75). `F12` will capture host frames.
+1. Launch xemu from renderdoc and use [`F10` to capture guest frames](https://github.com/xemu-project/xemu/blob/7bfb7c85378f64f93556c365ea0cc18cb2181dc8/ui/xui/menubar.cc#L75). You can hold `shift` while pressing `F10` to capture a series of five consecutive frames. `F12` (printed by RenderDoc itself on the display overlay) will capture host frames and is generally very much more difficult to use.
 
 ## Viewing nv2a trace messages along with a frame capture
 
-Use the [nv2a_trace_and_renderdoc_frame_with_f11](https://github.com/abaire/xemu/tree/debug/nv2a_trace_and_renderdoc_frame_with_f11) patch and the f11 key to cause nv2a trace messages to be written for the duration of the RenderDoc frame capture when pressing the `F11` key.
+Hold down the `control` key while pressing `F10` to cause nv2a trace messages to be written for the duration of the RenderDoc frame capture when pressing the `F11` key. You may n.ed to start RenderDoc from a command line in order to see the log. E.g., on macOS/Linux you'd do something like `qrenderdoc | tee /some/path/to/a/file.txt` to start RenderDoc and write captured output to a file at `/some/path/to/a/file.txt` (change that part to a real path first)/
 
 # macOS
 When running a xemu development build on macOS you will need to launch the `qemu-system-i386` binary directly and set the `DYLD_FALLBACK_LIBRARY_PATH` environment variable to the `Contents/Libraries/arm64` subdirectory within the `xemu.app` bundle.
