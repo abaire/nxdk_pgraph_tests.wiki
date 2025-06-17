@@ -6,7 +6,7 @@
    `build.sh --debug --enable-renderdoc`
 1. Launch xemu from renderdoc and use [`F10` to capture guest frames](https://github.com/xemu-project/xemu/blob/7bfb7c85378f64f93556c365ea0cc18cb2181dc8/ui/xui/menubar.cc#L75). You can hold `shift` while pressing `F10` to capture a series of five consecutive frames. `F12` (printed by RenderDoc itself on the display overlay) will capture host frames and is generally very much more difficult to use.
 
-*NOTE* If you think you may need to share a RenderDoc capture in order to get help debugging, make sure you use OpenGL rather than Vulkan. Vulkan captures may only be opened on a machine with the same HW as the original host.
+*NOTE*: If you think you may need to share a RenderDoc capture in order to get help debugging, make sure you use OpenGL rather than Vulkan. Vulkan captures may only be opened on a machine with the same HW as the original host.
 
 ## Viewing nv2a trace messages along with a frame capture
 
