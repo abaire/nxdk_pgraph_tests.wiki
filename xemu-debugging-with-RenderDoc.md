@@ -23,11 +23,7 @@ This may be done via the "Launch Application" pane within RenderDoc.
 
 # Debugging the shader with [nv2a_vsh_debug](https://github.com/abaire/nv2a_vsh_debug)
 
-You can use the [xemu_shader_to_nv2a](https://github.com/abaire/renderdoc_util/blob/main/util/xemu_shader_to_nv2a.py) script from abaire/renderdoc_util to extract the original nv2a shader from a glsl file saved from RenderDoc. 
-
-1. Capture a frame as normal (see above), go to the "Pipeline State" view for the draw of interest, click on the "VS" (vertex shader) stage and save the shader to a file, then process it with xemu_shader_to_nv2a and save the output to a file.
-
-    `./xemu_shader_to_nv2a.py ~/xbox_game_shader.glsl > ~/xbox_game_shader.vsh`
+1. Capture a frame as normal (see above), go to the "Pipeline State" view for the draw of interest, click on the "VS" (vertex shader) stage and save the shader to a file. E.g., `~/xbox_game_shader.vsh`
 2. Within the "VS" viewer, under the "Uniforms and UBOs" pane, click the arrow under the "Go" column for the "Uniforms" header. In the resultant pane, click the save button and save the uniforms as a CSV file.
 
     *__Note__* you may need to click the "Show Empty Items" button at the top of the "Pipeline State" pane to get the "Uniforms" to show up.
