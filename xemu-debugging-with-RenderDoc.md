@@ -6,7 +6,8 @@
    `build.sh --debug --enable-renderdoc`
    
    **NOTE**: If you use a build without `--enable-renderdoc` (like any of the official automated xemu builds) RenderDoc will capture host
-   frames (i.e., the xemu UI) rather than the guest frames (the Xbox draws). 
+   frames (i.e., the xemu UI) rather than the guest frames (the Xbox draws). _If you would like to set up your own fork to build with
+   RenderDoc, see [this branch of the abaire/xemu fork](https://github.com/abaire/xemu/tree/debug/build_abaire_work_branch)._
 1. Launch xemu from RenderDoc and use [`F10` to capture guest frames](https://github.com/xemu-project/xemu/blob/7bfb7c85378f64f93556c365ea0cc18cb2181dc8/ui/xui/menubar.cc#L75). You can hold `shift` while pressing `F10` to capture a series of five consecutive frames. 
 
 **WARNING** Using `F12` (printed by RenderDoc itself on the display overlay) will capture host frames (xemu UI) and is rarely useful. You can verify that you've properly captured guest frames by searching for "NV097" in the left pane of your RenderDoc capture. If there are no, or very few, results found, you probably hit the wrong button.
