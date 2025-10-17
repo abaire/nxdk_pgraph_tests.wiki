@@ -12,5 +12,9 @@ Raw notes:
   * The input region's size must be a multiple of 2, with each texel being 2x1 pixels in size (at least for `NV_PVIDEO_FORMAT_COLOR_LE_CR8YB8CB8YA8`)
   * When the output region is larger than the input, remaining space is clamped to the last input value.
 * Optionally color keyed
+
+## Debugging with xemu
+
+PVIDEO interaction is generally accomplished through writes to the PVIDEO control addresses. You can enable nv2a register write traces in the debug monitor using `trace-event nv2a_reg_write on`, capture what you're interested in and then post-process the log to discard any lines that don't include `PVIDEO`. Use `trace-event nv2a_reg_write off` to disable tracing.
   * Color key does not utilize alpha
   * NOTE: If attempting to composite onto imagery rendered via the 3D pipeline, alpha blending should generally be disabled.
