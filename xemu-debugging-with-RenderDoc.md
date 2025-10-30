@@ -11,7 +11,7 @@
 
 1. Launch xemu from RenderDoc and use [`F10` to capture guest frames](https://github.com/xemu-project/xemu/blob/7bfb7c85378f64f93556c365ea0cc18cb2181dc8/ui/xui/menubar.cc#L75). You can hold `shift` while pressing `F10` to capture a series of five consecutive frames. You can hold `control` while pressing `F10` to enable PGRAPH tracing for the captured frame(s); trace output will be written to the console and saved to your `xemu.log` file.
 
-**WARNING - USE F10, NOT F12 ** Using `F12` (printed by RenderDoc itself on the display overlay) or the RenderDoc UI to trigger a capture will capture host frames (xemu UI) and is rarely useful. You can verify that you've properly captured guest frames by searching for "NV097" in the left pane of your RenderDoc capture. If there are no, or very few, results found, you probably hit the wrong button.
+**WARNING - USE F10, NOT F12.** Using `F12` (printed by RenderDoc itself on the display overlay) or the RenderDoc UI to trigger a capture will capture host frames (xemu UI) and is rarely useful. You can verify that you've properly captured guest frames by searching for "NV097" in the left pane of your RenderDoc capture. If there are no, or very few, results found, you probably hit the wrong button.
 
 **NOTE**: If you think you may need to share a RenderDoc capture in order to get help debugging, make sure you use OpenGL rather than Vulkan. Vulkan captures may only be opened on a machine with the same hardware as the original host.
 
