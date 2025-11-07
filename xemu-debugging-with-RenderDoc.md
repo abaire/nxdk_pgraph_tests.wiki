@@ -1,7 +1,7 @@
 # RenderDoc
 
 1. [Get RenderDoc](https://renderdoc.org/builds)
-1. [Enable `DEBUG_NV2A_GL`](https://github.com/mborgerson/xemu/blob/master/hw/xbox/nv2a/debug.h#L40)
+1. [Enable `DEBUG_NV2A_GL`](https://github.com/xemu-project/xemu/blob/24b4b99a543bdd47c3794b61559515e9effcd4d7/hw/xbox/nv2a/pgraph/gl/debug.h#L25) (you can do this via the `CFLAGS` environment variable when running build.sh in the next step)
 1. Instrument xemu w/ RenderDoc in-app API commands to capture frames by building with `--enable-renderdoc`:
    `build.sh --debug --enable-renderdoc`
    
