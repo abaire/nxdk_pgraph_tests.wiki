@@ -17,7 +17,7 @@
 
 ## Viewing nv2a trace messages along with a frame capture
 
-Hold down the `control` key while pressing `F10` to cause nv2a trace messages to be written for the duration of the RenderDoc frame capture when pressing the `F11` key. You may need to start RenderDoc from a command line in order to see the log. E.g., on macOS/Linux you'd do something like `qrenderdoc | tee /some/path/to/a/file.txt` to start RenderDoc and write captured output to a file at `/some/path/to/a/file.txt` (change that part to a real path first)/
+Hold down the `control` key (`command` on macOS) while pressing `F10` to cause nv2a trace messages to be written for the duration of the RenderDoc frame capture when pressing the `F11` key. You may need to start RenderDoc from a command line in order to see the log. E.g., on macOS/Linux you'd do something like `qrenderdoc | tee /some/path/to/a/file.txt` to start RenderDoc and write captured output to a file at `/some/path/to/a/file.txt` (change that part to a real path first)/
 
 # macOS
 When running a xemu development build on macOS you will need to launch the `qemu-system-i386` binary directly and set the `DYLD_FALLBACK_LIBRARY_PATH` environment variable to the `Contents/Libraries/arm64` subdirectory within the `xemu.app` bundle.
