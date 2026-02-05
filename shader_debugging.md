@@ -41,6 +41,10 @@ There are 192 constants, populated via a combination of [`NV097_SET_TRANSFORM_CO
 * [Description of the combiner behavior that seems likely to be similar to the nv2a hardware implementation](https://www.khronos.org/registry/OpenGL/extensions/NV/NV_register_combiners.txt)
 * [General overview of the nVidia GPU architecture](https://envytools.readthedocs.io/en/latest/hw/intro.html)
 
+### Tools
+* [nv2a_vsh_asm](https://github.com/abaire/nv2a_vsh_asm) - Basic assembler for nv2a VSH shaders
+* [nv2a_vsh_debug](https://github.com/abaire/nv2a_vsh_debug) - Console debugger for nv2a VSH shaders
+* [nv2a_vsh_cpu](https://github.com/abaire/nv2a_vsh_cpu) - CPU-based emulation of nv2a VSH shaders (used as a fallback by xemu/other emulators to support C-register output)
 
 # NV2A Vertex Shader Encoding Guide
 
