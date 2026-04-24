@@ -41,6 +41,9 @@ docker run --rm -v "$PWD/xemu:/xemu" -w /xemu \
 
 This also uses wslpath to patch the PDB source file references to the WSL location.
 
+Note that this build explicitly produces an x86_64 binary (see the `CROSSPREFIX` and `CROSSAR` env vars). If you want aarch64 it will need adjustment. See the xemu GitHub build workflow for appropriate settings.
+
+## Automatically installing the binary elsewhere
 It may also be useful to copy the PDB and xemu files to some working directory in Windows:
 
 ```bash
