@@ -58,3 +58,7 @@ if [[ -e xemu/build/qemu-system-i386w.pdb ]]; then
   cp xemu/build/qemu-system-i386w.pdb /mnt/e/games/xemu/xemu-dev.pdb
 fi
 ```
+
+# Developing on Windows using CLion
+
+See https://github.com/abaire/xemu-clion-wsl-shim
