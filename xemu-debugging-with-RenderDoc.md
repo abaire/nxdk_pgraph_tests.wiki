@@ -42,6 +42,6 @@ This may be done via the "Launch Application" pane within RenderDoc.
     `nv2adbg xbox_game_shader.vsh --renderdoc-mesh xbox_game_mesh.csv --renderdoc-constants xbox_game_uniforms.csv`
 
 
-## Debugging Vulkan
+# Debugging Vulkan
 
 Enable the Vulkan debug extensions by adding `validation_layers = true` to the `[display.vulkan]` section of your `xemu.toml` file before running under RenderDoc.
