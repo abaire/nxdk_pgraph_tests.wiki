@@ -77,6 +77,24 @@ If an unaligned target is written to `ALARM_0` (e.g., `0x0000201F` when `TIME_0`
 - Bits [4:0] are masked to 0 on write (`0x0000201F` $\to$ `0x00002000`).
 - Because the masked target (`0x2000`) is $\le \text{TIME}_0$ (`0x2000`), the write is treated as past/current and deferred to the next epoch ($+4.295\,\text{s}$), rather than firing immediately as a forward alarm.
 
+### 5. Target `0` as an Active Alarm (No Zero Sentinel)
+
+Writing `0` (`0x00000000`) to `NV_PTIMER_ALARM_0` does **not** disarm or disable the alarm:
+
+- Target value `0` is evaluated as a normal 32-bit comparator threshold.
+- When `TIME_0` wraps past `0xFFFFFFFF` across `0`, the comparator detects `(TIME_0 & MASK) == 0` and latches bit 0 of `NV_PTIMER_INTR_0`.
+- Emulators or drivers that treat `alarm_time == 0` as a disabled/inactive sentinel (such as xemu's `if (!d->ptimer.alarm_time) return;`) are incorrect; the hardware has no sentinel value that disarms the comparator.
+
+### 6. Unprogrammed Boot State & Absence of a Disarmed State
+
+It appears that the NV2A PTIMER alarm comparator is always active or is activated by the bios during the boot process:
+
+- There is no control bit, sentinel value, or state machine mode that turns off the comparator hardware.
+- At power-on or boot before any software reconfigures the timer, `NV_PTIMER_ALARM_0` contains whatever value is left by hardware reset or firmware/dashboard execution.
+- Because `TIME_0` is continuously free-running from power-on, `TIME_0` repeatedly crosses this boot target every $\approx 4.295\,\text{seconds}$.
+- Even with interrupts disabled (`NV_PTIMER_INTR_EN_0 == 0`), each crossing latches bit 0 of `NV_PTIMER_INTR_0`. Consequently, upon entry to an application's `main()`, **`NV_PTIMER_INTR_0` bit 0 is typically already pending (latched)**.
+- Note on nxdk library behavior: During initialization, the `pbkit` library (`pb_init()`) explicitly writes `VIDEOREG(NV_PTIMER_ALARM_0) = 0xFFFFFFFF;`, which the hardware masks to `0xFFFFFFE0`.
+
 ---
 
 ## Interrupt Delivery & Latching (PMC Hierarchy)
@@ -118,3 +136,5 @@ If an unaligned target is written to `ALARM_0` (e.g., `0x0000201F` when `TIME_0`
 3. **Write-1-to-Clear (W1C)**:
    - Writing `0` to `NV_PTIMER_INTR_0` preserves existing pending bits.
    - Writing `1` to bit 0 clears the pending alarm interrupt.
+4. **Pending Alarm Bit at Boot**:
+   Because `TIME_0` runs freely throughout BIOS and bootloader execution while `NV_PTIMER_INTR_EN_0` is 0, the boot alarm target is crossed repeatedly prior to application launch. Consequently, `NV_PTIMER_INTR_0` bit 0 is already latched when an XBE begins execution. Application code must explicitly write `1` to `NV_PTIMER_INTR_0` bit 0 to clear stale boot interrupts before enabling `NV_PTIMER_INTR_EN_0`.
