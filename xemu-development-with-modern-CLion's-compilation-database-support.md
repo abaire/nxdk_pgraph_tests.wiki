@@ -1,18 +1,16 @@
-# Developing xemu in CLion with a Compilation Database
-
 xemu inherits QEMU's build system, meaning that Meson is orchestrated by a top-level POSIX shell `configure` script rather than running independently. Because of this architecture, opening xemu directly as a native Meson project in CLion will bypass required submodule, dependency, and configuration steps.
 
 Instead, the supported workflow is to configure and build xemu normally via the terminal, generate a root-anchored Compilation Database (`compile_commands.json`), and load that into CLion.
 
 ---
 
-### Prerequisites
+## Prerequisites
 
 Build xemu from your terminal using the normal steps documented on the https://xemu.app website.
 
 ---
 
-### Step 1: Normalize the Compilation Database
+## Normalize the Compilation Database
 
 Meson outputs `compile_commands.json` into the `build/` directory with commands and file paths relative to `build/`. When CLion opens this file directly, it treats the repository root as external and compiler-probing commands fail.
 
@@ -32,7 +30,7 @@ This script:
 
 ---
 
-### Step 2: Open the Project in CLion
+## Open the Project in CLion
 
 1. Open CLion.
 2. Select **File $\rightarrow$ Open...**.
@@ -42,7 +40,7 @@ This script:
 
 ---
 
-### Step 3: Prevent CPU Throttling and Runaway Indexing
+## Prevent CPU Throttling and Runaway Indexing
 
 Because xemu contains large third-party vendor directories, sysroots, and build artifacts, CLion's workspace indexer (`workspaceModel.core.fileIndex.impl`) will consume high CPU resources if left unchecked.
 
@@ -77,7 +75,7 @@ Configure directory exclusions to prevent this:
 
 ---
 
-### Step 4: Configure the Build Target
+## Configure the Build Target
 
 Because Compilation Database projects do not manage build backends automatically, configure CLion to delegate building to `make`:
 
@@ -101,7 +99,7 @@ Because Compilation Database projects do not manage build backends automatically
 
 ---
 
-### Step 5: Configure Run and Debug Configurations
+## Configure Run and Debug Configurations
 
 To launch and debug the emulator using CLion's visual debugger (GDB/LLDB):
 
@@ -120,3 +118,8 @@ To launch and debug the emulator using CLion's visual debugger (GDB/LLDB):
 
 
 5. Click **Apply** and **OK**.
+
+## Ongoing maintenance
+
+* The patched `compile_commands.json` is forked from the real commands. Anytime new files are added or removed you may need to regenerate the clone in the root of the workspace using the `root_compilation_db.py` script.
+* You will likely want to edit your `.git/info/exclude` file to exclude the new `compile_commands.json` clone.
