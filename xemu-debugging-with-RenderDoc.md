@@ -7,7 +7,11 @@
    
    **NOTE**: If you use a build without `--enable-renderdoc` (like any of the official automated xemu builds) RenderDoc will capture host
    frames (i.e., the xemu UI) rather than the guest frames (the Xbox draws). _If you would like to set up your own fork to build with
-   RenderDoc, see [this branch of the abaire/xemu fork](https://github.com/abaire/xemu/tree/debug/build_abaire_work_branch).
+   RenderDoc, see [this branch of the abaire/xemu fork](https://github.com/abaire/xemu/tree/debug/build_abaire_work_branch). 
+
+   **You may use the debug artifact from the [abaire/xemu releases page](https://github.com/abaire/xemu/releases) - 
+   this is built without optimization and with signficant additional debugging functionality and performance is likely
+   far below official xemu releases.**
 
 1. Launch xemu from RenderDoc and use [`F10` to capture guest frames](https://github.com/xemu-project/xemu/blob/7bfb7c85378f64f93556c365ea0cc18cb2181dc8/ui/xui/menubar.cc#L75). You can hold `shift` while pressing `F10` to capture a series of five consecutive frames. You can hold `control` (`command` on macOS for xemu versions after [imgui 1.90.7 was merged](https://github.com/ocornut/imgui/releases/tag/v1.90.7)) while pressing `F10` to enable PGRAPH tracing for the captured frame(s); trace output will be written to the console and saved to your `xemu.log` file.
 
